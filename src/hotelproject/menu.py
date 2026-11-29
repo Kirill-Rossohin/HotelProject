@@ -106,7 +106,7 @@ def client_menu(user):
             print("Выберите гостиницу и введите её ID: ")
             for i in hotels:
                 print(f'{i.hotel_id} | {i.name}')
-            hot_id = int(input("ID гостиницы"))
+            hot_id = int(input("ID гостиницы: "))
             rooms_in_hot = get_all_rooms_of_a_hotel(hot_id)
             print("Список ID комнат: ")
             for i in rooms_in_hot:
@@ -129,7 +129,7 @@ def client_menu(user):
             print("Список активных бронирований: ")
             for i in reservations:
                 if i.status:
-                    print(f"Room {i.room_id} | Status {i.status}")
+                    print(f"Reservation ID {i.reservation_id} | Room {i.room_id} | Status {i.status}")
             reserv_id = int(input("Введите ID нужной брони: "))
             cancel_reservation(reserv_id, user.user_id, user.user_role)
 
